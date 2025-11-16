@@ -1,6 +1,6 @@
 import Link from "next/link"
-import {Button} from "@/components/ui/button"
-import {Input} from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import SearchBox from "@/components/post/SearchBox"
 //以下はshadcnのドキュメントページからコピペ＜5-54
 import {
   NavigationMenu,
@@ -20,10 +20,12 @@ export default function PublicHeader() {
                 </NavigationMenuLink>
             </NavigationMenu>
             <div className="flex items-center gap-4">
+                {/* SearchBox.tsxに切り出す前。Inputのインポート必要＜5-62
                 <Input
                     placeholder="記事を検索…"
                     className="w-[200px] lg:w-[300px]"
-                />
+                /> */}
+                <SearchBox />
                 <Button variant="outline" asChild>
                     <Link href="/login">
                         ログイン

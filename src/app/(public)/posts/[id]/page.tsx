@@ -1,0 +1,52 @@
+import { notFound } from 'next/navigation' 
+import { getPost } from '@/lib/post' 
+import {
+    Card, 
+    CardContent, 
+    CardHeader, 
+    CardTitle 
+} from '@/components/ui/card' 
+import { format } from 'date-fns' 
+import { ja } from 'date-fns/locale' 
+import Image from 'next/image' 
+
+type Params = { params: Promise<{ id: string }>} // urlの情報はparamsで渡ってくる 
+
+export default async function PostPage({ params} : Params){
+    //paramsから分割代入でidを取得
+    const { id } = await params // paramsはPromise型で定義しつつawaitで非同期処理 
+    const post = await getPost(id) // DBからid指定して一記事分の情報取得
+    if (!post) { 
+        notFound() 
+    }
+    return (
+        <div className="container mx-auto px-4 py-8">
+            <Card className="max-w-3xl mx-auto">
+                { post.topImage && ( //あったら表示する
+                    <div className="relative w-full h-64 lg:h-98"> 
+                    <Image src={post.topImage} 
+                        alt={post.title} 
+                        fill 
+                        sizes="100vw" 
+                        className="object-cover" 
+                        priority /> 
+                    </div> 
+                )}
+                <CardHeader>
+                    <div className="flex justify-between items-senter mb-4">
+                        <p className="text-sm text-gray-500">
+                            投稿者：{post.author.name}
+                        </p>
+                        <time className="text-sm text-gray-500">
+                            { format(new Date(post.createdAt), 'yyyy年MM月dd日', { locale: ja })}
+                        </time>
+                    </div>
+                    <CardTitle className="text-3xl font-bold">{post.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {post.content}
+                </CardContent>
+            </Card>
+        </div>
+    )
+}
