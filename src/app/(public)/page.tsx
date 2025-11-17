@@ -1,7 +1,7 @@
 //src/app直下のpage.tsxを消し、これを作成することで、トップページがこの画面になるようにする
 import { getPosts, searchPosts } from "@/lib/post"
 import PostCard from "@/components/post/PostCard"
-import { Post } from "@/types/post"
+// import { Post } from "@/types/post"
 
 type SearchParams = {
   search? : string

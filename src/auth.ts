@@ -24,15 +24,15 @@ export const { auth, signIn, signOut, handlers } = NextAuth({ //handlers追加
                     email: z.string().email(),
                     password: z.string().min(8)
                 }) 
-                .safeParse(credentials); 
+                .safeParse(credentials);
 
-                if (parsedCredentials.success) { 
-                    const { email, password } = parsedCredentials.data; 
-                    const user = await getUser(email); // ユーザー取得 
-                    if (!user) return null; 
-                    const passwordsMatch = await bcryptjs.compare(password, user.password); // パスワード比較 
-                    if (passwordsMatch) return user; 
-                }
+                if (!parsedCredentials.success) return null;
+                const { email, password } = parsedCredentials.data; 
+                const user = await getUser(email); // ユーザー取得 
+                if (!user) return null; 
+                const passwordsMatch = await bcryptjs.compare(password, user.password); // パスワード比較 
+                if (!passwordsMatch) return null; 
+                return user;
             }
         }),
     ],
