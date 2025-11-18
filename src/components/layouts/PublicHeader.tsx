@@ -4,9 +4,7 @@ import SearchBox from "@/components/post/SearchBox"
 //以下はshadcnのドキュメントページからコピペ＜5-54
 import {
   NavigationMenu,
-  NavigationMenuItem,
   NavigationMenuLink,
-  NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 
 export default function PublicHeader() {
